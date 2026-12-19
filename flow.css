@@ -1,0 +1,103 @@
+/* ===== Flow tube + Services route =====
+   Colors: ink #14100d, yellow #f5c530, off-white #fffdf8 (same as the rest of the site). */
+
+/* ---- the tube (shared with Selected Work in phase 2) ---- */
+.fl-tube{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.fl-tube path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fl-wall{stroke:#14100d}
+.fl-bore{stroke:#fffdf8}
+.fl-liq{stroke:#f5c530}
+.fl-sheen{stroke:rgba(255,255,255,.5);stroke-dasharray:46 150;animation:fl-flow 4s linear infinite}
+@keyframes fl-flow{to{stroke-dashoffset:-196}}
+.fl-head circle:first-child{fill:#14100d}
+.fl-head circle:last-child{fill:#f5c530}
+
+/* ---- section ---- */
+#help.fl{position:relative;height:auto;min-height:0;background:#fffdf8;color:#14100d;padding:clamp(72px,12vh,120px) 0 clamp(90px,14vh,140px);overflow-x:clip}
+.fl-in{width:100%;max-width:1180px;margin:0 auto;padding:0 40px}
+.fl-title{text-align:center;font:500 clamp(2.2rem,5vw,3.8rem)/1.08 'Inter Tight','Poppins',sans-serif;letter-spacing:-.035em}
+.fl-title em,.fl-text em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;font-size:1.06em;letter-spacing:-.01em}
+.fl-route{position:relative;padding-top:120px}
+
+/* ---- stations ---- */
+.fl-st{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.9fr;gap:0 68px;align-items:start;margin-bottom:150px}
+.fl-st.flip{grid-template-columns:1.9fr 1fr}
+.fl-st.flip .fl-text{order:2;align-items:flex-start;text-align:left}
+.fl-st:last-child{margin-bottom:0}
+.fl-text{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.fl-text h3{font:500 clamp(1.7rem,3vw,2.4rem)/1.08 'Inter Tight','Poppins',sans-serif;letter-spacing:-.035em}
+.fl-text p{max-width:30ch;font-size:.95rem;line-height:1.55;color:#6d6964}
+.fl-mono{font:400 .72rem 'DM Mono',monospace;letter-spacing:.04em;color:#6e4a2f}
+.fl-media{min-width:0}
+
+/* ---- reveals: each one fades and rises once ---- */
+.rv{opacity:0;translate:0 26px;transition:opacity .8s,translate .9s cubic-bezier(.16,1,.3,1)}
+.rv.on{opacity:1;translate:none}
+
+/* ---- images: always their real proportions ---- */
+.fl-pic{display:block;padding:0;border:0;background:none;cursor:zoom-in}
+.fl-pic img{display:block;width:100%;height:auto}
+.fl-pic:focus-visible{outline:2px solid #14100d;outline-offset:3px}
+.fl-grp+.fl-grp{margin-top:56px}
+.fl-grp>.fl-mono{display:block;margin-bottom:12px}
+.fl-items{display:flex;align-items:flex-start}
+.fl-pic{box-shadow:0 16px 30px -20px rgba(20,16,13,.5)}
+
+/* logos: three cards, fanned out one after another */
+.fl-logos .fl-pic{width:36%;margin-left:-4%;opacity:0;transform:translateY(22px) rotate(0);transition:opacity .7s calc(var(--i)*.14s),transform .9s cubic-bezier(.16,1,.3,1) calc(var(--i)*.14s)}
+.fl-logos .fl-pic:first-child{margin-left:0}
+.fl-logos .fl-pic:nth-child(1){--r:-3deg}.fl-logos .fl-pic:nth-child(2){--r:2deg;margin-top:14px}.fl-logos .fl-pic:nth-child(3){--r:-1.5deg}
+.fl-logos.on .fl-pic{opacity:1;transform:rotate(var(--r))}
+
+/* thumbnails: slide in from the right */
+.fl-thumbs .fl-items{flex-wrap:wrap}
+.fl-thumbs .fl-pic{opacity:0;transform:translateX(42px);transition:opacity .7s calc(var(--i)*.14s),transform .9s cubic-bezier(.16,1,.3,1) calc(var(--i)*.14s)}
+.fl-thumbs.on .fl-pic{opacity:1;transform:none}
+.fl-thumbs .fl-pic:nth-child(3n+1){width:56%}
+.fl-thumbs .fl-pic:nth-child(3n+2){width:44%;margin:9% 0 0 -2%;position:relative;z-index:1}
+.fl-thumbs .fl-pic:nth-child(3n+3){width:48%;margin:-3% 0 0 20%}
+
+/* branding: wiped open from the top */
+.fl-brand .fl-pic{opacity:1;clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.65,0,.35,1) calc(var(--i)*.2s)}
+.fl-brand.on .fl-pic{clip-path:inset(0)}
+.fl-brand .fl-pic.tall{width:34%}
+.fl-brand .fl-pic.wide{width:62%;margin:12% 0 0 -4%;position:relative;z-index:1}
+
+/* group wrappers only carry the label's reveal for these three */
+.fl-grp.rv{translate:none}
+
+/* ---- web: browser window that cycles through projects ---- */
+.fl-web{display:flex;flex-direction:column;gap:12px}
+.fl-win{width:100%;max-width:640px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #14100d1f;box-shadow:0 26px 50px -26px #14100d4d;cursor:pointer}
+.fl-bar{display:flex;align-items:center;gap:7px;height:30px;padding:0 14px;background:#f4f2ee;border-bottom:1px solid #14100d14}
+.fl-bar i{width:9px;height:9px;border-radius:50%;background:#14100d2e}
+.fl-bar i:first-child{background:#6e4a2f}.fl-bar i:nth-child(2){background:#f5c530}
+.fl-bar span{margin:0 auto;min-width:40%;height:19px;border-radius:20px;background:#fffdf8;font:400 10.5px/19px 'DM Mono',monospace;text-align:center}
+.fl-screen{position:relative;aspect-ratio:2.07;background:#f4f2ee}
+.fl-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.03);transition:opacity .7s,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.fl-screen img.on{opacity:1;transform:none}
+.fl-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;max-width:640px}
+.fl-cap b{font:500 .92rem 'Inter Tight','Poppins',sans-serif;letter-spacing:-.01em}
+.fl-cap span{font-size:.74rem;color:#6d6964}
+
+/* ---- video (hidden until WORK.video has clips) ---- */
+.fl-video{display:flex;flex-direction:column;gap:14px}
+.fl-video video{width:100%;max-width:640px;background:#14100d;border-radius:12px}
+
+/* ---- phone ---- */
+@media(max-width:800px){
+  .fl-in{padding:0 22px}
+  .fl-route{padding:90px 0 0 42px}
+  .fl-st,.fl-st.flip{grid-template-columns:1fr;gap:20px;margin-bottom:90px}
+  .fl-st.flip .fl-text{order:0}
+  .fl-text,.fl-st.flip .fl-text{align-items:flex-start;text-align:left}
+  .fl-thumbs .fl-pic:nth-child(n){width:88%;margin:0 0 16px}
+  .fl-thumbs .fl-pic:nth-child(even){margin-left:12%}
+  .fl-thumbs .fl-items{display:block}
+  .fl-logos .fl-pic{width:40%}
+  .fl-brand .fl-pic.tall{width:38%}.fl-brand .fl-pic.wide{width:62%}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv,.fl-pic,.fl-screen img{transition:none!important}
+  .fl-sheen{animation:none}
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation | Aqsa Ghafoor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=Instrument+Serif:ital@0;1&family=DM+Mono&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Poppins,sans-serif;color:#14100d;background:#eeebe1 linear-gradient(#14100d0d 1px,transparent 1px) 0 0/100% 64px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#14100d0d 1px,transparent 1px) 0 0/64px 100%;z-index:-2}
+.word{position:fixed;top:48%;left:50%;translate:-50% -50%;z-index:-1;font:700 17vw/1 'Inter Tight',sans-serif;letter-spacing:-.04em;color:#f5c530;filter:blur(7px);opacity:.8;user-select:none}
+a{color:inherit;text-decoration:none}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;padding:26px 36px;font:400 .78rem 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.back{display:inline-flex;gap:8px;padding-bottom:3px;background:linear-gradient(#14100d,#14100d) 0 100%/0 1px no-repeat;transition:background-size .35s}
+.back:hover{background-size:100% 1px}
+nav{display:flex;gap:26px}
+nav a{padding-bottom:4px;color:#6d6964;background:linear-gradient(#f5c530,#f5c530) 0 100%/0 5px no-repeat;transition:background-size .35s,color .2s}
+nav a:hover,nav a[aria-current]{color:#14100d;background-size:100% 5px}
+.head{text-align:center;padding:30px 20px 56px;animation:drop .9s cubic-bezier(.16,1,.3,1) both}
+h1{font:500 clamp(2.4rem,6vw,4.4rem)/1.08 'Inter Tight',sans-serif;letter-spacing:-.035em}
+h1 em{font:italic 400 1.06em 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.head p{max-width:40ch;margin:16px auto 0;font-size:1rem;font-weight:300;color:#4a463f}
+main{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:44px;padding:0 32px 100px}
+figure{width:min(520px,100%);text-align:center;animation:up 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.25s + var(--i)*.15s)}
+.frame{display:block;width:100%;padding:22px;border:0;border-radius:14px;background:#0d0d0e;cursor:zoom-in;box-shadow:0 30px 50px -30px #14100daa;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .5s}
+.frame:hover{transform:rotate(1.6deg) scale(1.03)}
+video.frame{cursor:auto}
+.frame img,.frame video{display:block;width:100%;max-height:70vh;object-fit:contain}
+figcaption{margin-top:14px;font:400 .78rem 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#4a463f}
+dialog{width:100vw;height:100vh;max-width:none;max-height:none;border:0;padding:0;background:#14100df2;color:#fffdf8}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 70px 24px}
+dialog img{min-height:0;max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb{position:absolute;background:none;border:1px solid #fffdf855;color:inherit;border-radius:50%;width:46px;height:46px;font:400 1.2rem 'DM Mono',monospace;cursor:pointer;transition:background .2s,color .2s}
+.lb:hover,.lb:focus-visible{background:#fffdf8;color:#14100d}
+.lb.x{top:16px;right:18px}.lb.p{left:14px;top:50%}.lb.n{right:14px;top:50%}
+dialog p{font:400 .78rem 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:700px){dialog[open]{padding:60px 12px 20px}.lb.p,.lb.n{top:auto;bottom:16px}header{padding:20px}}
+@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
+@keyframes up{from{opacity:0;transform:translateY(90px) scale(.94)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="word" aria-hidden="true">Automation</div>
+<header><a class="back" href="index.html">← back to work</a><nav></nav></header>
+<div class="head"><h1></h1><p></p></div>
+<main></main>
+<dialog id="lb"><button class="lb x" aria-label="Close">✕</button><button class="lb p" aria-label="Previous">←</button><img alt=""><p></p><button class="lb n" aria-label="Next">→</button></dialog>
+<script src="automation-data.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("p");
+const d = AUTOMATIONS.find(x => x.id === id) || AUTOMATIONS[0];
+document.title = d.a + " " + d.b + " | Aqsa Ghafoor";
+document.querySelector("h1").innerHTML = d.a + " <em>" + d.b + "</em>";
+document.querySelector(".head p").textContent = d.note;
+document.querySelector(".back").href = "index.html#automation-" + d.id;   // usi jagah wapas, loader dobara nahi
+document.querySelector("nav").innerHTML = AUTOMATIONS.map(x => `<a href="automation.html?p=${x.id}"${x === d ? ' aria-current="page"' : ""}>${x.a}</a>`).join("");
+const pics = d.items.filter(([f]) => !f.endsWith(".mp4")).map(([f, t]) => ({ src: "work/automation/" + f, t }));
+document.querySelector("main").innerHTML = d.items.map(([f, t], i) => {
+  const src = "work/automation/" + f, k = pics.findIndex(p => p.src === src);
+  const media = f.endsWith(".mp4") ? `<video class="frame" src="${src}" controls muted playsinline></video>` : `<button class="frame" data-k="${k}" aria-label="Open ${t}"><img src="${src}" alt="${t}"></button>`;
+  return `<figure style="--i:${i}">${media}<figcaption>${t}</figcaption></figure>`;
+}).join("");
+// bari tasveer isi page par khulti hai: X, Esc, bahar click, ya arrows se band / agli
+const box = document.getElementById("lb"), big = box.querySelector("img"), cap = box.querySelector("p");
+let cur = 0;
+function show(k) { cur = (k + pics.length) % pics.length; big.src = pics[cur].src; cap.textContent = pics[cur].t + "  ·  " + (cur + 1) + " / " + pics.length; }
+document.querySelectorAll(".frame[data-k]").forEach(b => b.onclick = () => { show(+b.dataset.k); box.showModal(); });
+box.querySelector(".x").onclick = () => box.close();
+box.querySelector(".p").onclick = () => show(cur - 1);
+box.querySelector(".n").onclick = () => show(cur + 1);
+box.addEventListener("click", e => { if (e.target === box) box.close(); });
+box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+</script>
+</body>
+</html>

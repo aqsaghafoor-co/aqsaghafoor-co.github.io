@@ -1,0 +1,160 @@
+/* ===== Graphic Design =====
+   Tokens, headings and captions come from work.css (.sel). Here: only the layouts.
+   Every showcase uses the same skeleton: heading, then [ aside | work ]. */
+.gd{position:relative;z-index:1;padding-top:64px;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .06 .18 0 0 0 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gd-sub{padding-top:44px}
+.gd-logos+.gd-sub{padding-top:72px}
+.gd-thumbs{padding-bottom:14px}
+.gd-row{display:flex;align-items:flex-start;gap:40px;padding-top:26px}
+.gd-aside{flex:0 0 27%;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.gd-aside p{font-size:.95rem;line-height:1.55;color:var(--ink);max-width:30ch}
+.gd-show{flex:1;min-width:0}
+
+/* images: hamesha poori, apne asal ratio mein */
+.gd-open{display:block;width:100%;padding:0;border:0;background:none}
+.gd-open img{display:block;width:100%;height:auto}
+.gd-open:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* "Graphic Design" zoom ke andar se logo book */
+/* upar kheencha hua: press ghulte hi Graphic Design ke harf aane lagte hain, khali safed screen nahi rehti */
+.sel .gd.gd-zoom{padding-top:0;margin-top:-45vh}
+.gd-logos.zm{height:300vh}
+.zm-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.zm-stage .sb{padding-top:clamp(70px,14vh,140px);opacity:0;visibility:hidden}
+.zm-stage .sb-down{margin-top:6px}
+
+/* ===== logo sketchbook ===== */
+.gd-logos{position:relative}
+.sb{position:relative;display:flex;flex-direction:column;align-items:center;padding:clamp(84px,17vh,160px) 0 6px}
+.sb-word{position:absolute;top:clamp(8px,3vh,30px);left:50%;translate:-50% 0;font:700 clamp(5rem,15vw,12rem)/1 'Inter Tight','Poppins',sans-serif;letter-spacing:-.04em;color:#f5c530;filter:blur(7px);pointer-events:none;user-select:none}
+.sb-row{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:clamp(4px,5vw,80px);width:100%}
+.sb-book{--bw:min(760px,100%,(100vh - 260px)*1.3);position:relative;flex:none;width:var(--bw);aspect-ratio:1.3;container-type:inline-size;touch-action:pan-y;cursor:pointer}
+.sb-shadow{position:absolute;left:3%;right:3%;top:8%;bottom:3.2%;border-radius:40px;box-shadow:0 34px 60px -6px rgba(20,16,13,.3),0 8px 22px rgba(20,16,13,.12)}
+.sb-pages{position:absolute;inset:0;perspective:2400px}
+.sb-pages>.sb-page,.sb-leaf{position:absolute;top:0;width:50%;height:100%}
+.sb-pages>.left{left:0}.sb-pages>.right{left:50%}
+.sb-leaf{transform-style:preserve-3d;will-change:transform;z-index:3}
+.sb-leaf.fwd{left:50%;transform-origin:0 50%}
+.sb-leaf.back{left:0;transform-origin:100% 50%}
+.sb-leaf>.sb-page{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sb-leaf>.behind{transform:rotateY(180deg)}
+.sb-page{overflow:hidden;background:#f6f3ea var(--grain)}
+.sb-page.left{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M5 1.6 C30 -.4 74 -.2 100 3 L100 98.4 C72 96.6 30 98 5 100 Q0 100 0 96 L.9 6 Q1.2 2 5 1.6 Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M5 1.6 C30 -.4 74 -.2 100 3 L100 98.4 C72 96.6 30 98 5 100 Q0 100 0 96 L.9 6 Q1.2 2 5 1.6 Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;background-image:var(--grain),linear-gradient(to left,#d9d4c6,#f1eee4 5%,#f8f6ee 22%,#f4f1e7)}
+.sb-page.right{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 3 C26 -.2 70 -.4 95 1.6 Q98.8 2 99.1 6 L100 96 Q100 100 95 100 C70 98 28 96.6 0 98.4 Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 3 C26 -.2 70 -.4 95 1.6 Q98.8 2 99.1 6 L100 96 Q100 100 95 100 C70 98 28 96.6 0 98.4 Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;background-image:var(--grain),linear-gradient(to right,#d9d4c6,#f3f0e6 5%,#fbf9f2 22%,#f5f2e9)}
+.sb-body{position:absolute;inset:7% 8% 8%;display:flex;flex-direction:column;justify-content:center;gap:4.5cqw}
+.sb-card{position:relative;margin:0;width:90%;padding:1.1cqw 1.1cqw 0;background:#fff;box-shadow:0 1px 2px rgba(20,16,13,.18),0 6px 14px -8px rgba(20,16,13,.35);transform:rotate(-1.6deg)}
+.sb-card+.sb-card{align-self:flex-end;transform:rotate(1.4deg)}
+.sb-card::before{content:"";position:absolute;z-index:1;top:-1.2cqw;left:50%;translate:-50% 0;width:28%;height:2.6cqw;background:rgba(245,197,48,.55);transform:rotate(-3deg)}
+.sb-card figcaption{font:italic 400 max(11px,2.3cqw)/1 'Instrument Serif',Georgia,serif;text-align:right;padding:.9cqw .3cqw 1.2cqw;color:#14100d}
+.one .sb-card{align-self:center;width:100%;transform:rotate(.8deg)}
+.one .sb-card figcaption{font-size:max(12px,3.2cqw)}
+.sb-stamp{position:absolute;top:0;right:0;display:grid;place-items:center;width:7.4cqw;aspect-ratio:1;border:.45cqw solid #b4432f;border-radius:1cqw;color:#b4432f;font:700 2cqw/1 'Inter Tight','Poppins',sans-serif;transform:rotate(-6deg);opacity:.85}
+.sb-no{position:absolute;bottom:3%;font:400 max(9px,1.3cqw) 'DM Mono',monospace;font-style:normal;color:var(--grey)}
+.sb-page.left .sb-no{left:8%}.sb-page.right .sb-no{right:8%}
+.sb-arrow,.sb-down{flex:none;padding:12px;border:0;background:none;color:#6d6964;transition:color .25s,translate .25s}
+.sb-arrow svg{display:block;width:14px;height:44px}
+.sb-arrow.next svg{transform:scaleX(-1)}
+.sb-down svg{display:block;width:40px;height:20px}
+.sb polyline{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.sb-arrow:hover,.sb-down:hover{color:var(--ink)}
+.sb-arrow.prev:hover{translate:-4px 0}.sb-arrow.next:hover{translate:4px 0}.sb-down:hover{translate:0 3px}
+.sb-arrow:focus-visible,.sb-down:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sel .sb-caption{order:1;margin-top:2px;padding:0 16px;text-align:center;text-transform:uppercase;letter-spacing:.2em;font-size:.82rem;color:var(--grey)}
+.sb-down{margin-top:26px}
+@media(max-width:800px){
+  .sb{padding-top:76px}
+  .sb-book{--bw:100%;aspect-ratio:1.1}
+  .sb-row{flex-wrap:wrap;gap:4px 56px}
+  .sb-book{order:-1;width:calc(100% - 16px)}
+  .sb-body{inset:8% 7%}
+  .sb-word{top:4px}
+}
+
+/* ===== thumbnails: chhoti editorial arrangement ===== */
+.gd-grid{display:flex;flex-wrap:wrap;align-items:flex-start}
+.gd-thumb{position:relative}
+.gd-thumb .gd-open,.gd-layer .gd-open{box-shadow:0 16px 30px -20px rgba(20,16,13,.5)}
+.gd-thumb:nth-child(3n+1){width:56%}
+.gd-thumb:nth-child(3n+2){width:44%;margin:9% 0 0 -2%;z-index:1}
+.gd-thumb:nth-child(3n+3){width:48%;margin:-3% 0 0 20%}
+.gd-thumb:nth-child(3n+2) .sel-cap{justify-content:flex-end}
+
+/* ===== branding: halke layered ===== */
+.gd-layer{display:flex;flex-wrap:wrap;align-items:flex-start}
+.gd-tall{width:42%}
+.gd-layer .gd-wide{width:62%;margin:70px 0 0 -6%;position:relative;z-index:1}
+.gd-layer .gd-wide .sel-cap{padding-left:11%}
+
+/* ===== ending: saara kaam ek chalti hui qatar mein ===== */
+.gd-end{display:flex;flex-direction:column;align-items:center;gap:26px;padding-top:48px;padding-bottom:4px}
+.gd-view{width:100%;overflow:hidden;padding:4px 0}
+.gd-row-strip{display:flex;gap:10px;width:max-content;padding:0 24px}
+.gd-row-strip .gd-open{width:auto;flex:none}
+.gd-row-strip img{height:72px;width:auto}
+.gd:not(.gd-desk) .gd-view{overflow-x:auto}
+
+/* lightbox */
+.gd-box{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:16px;background:rgba(20,16,13,.96);color:#fffdf8}
+.gd-box[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.gd-box img{max-width:100%;min-height:0;flex:0 1 auto;object-fit:contain}
+.gd-ctl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.gd-ctl p{min-width:14ch;text-align:center;font-size:.9rem;color:inherit}
+.gd-ctl button{padding:8px 18px;border-radius:30px;border:1px solid #fffdf855;background:none;color:inherit;font:400 .85rem 'Poppins',sans-serif}
+.gd-ctl button:hover,.gd-ctl button:focus-visible{background:#fffdf8;color:#14100d}
+
+/* ===== mobile / chhoti screen ===== */
+@media(max-width:800px){
+  .gd{padding-top:48px}
+  .gd-sub{padding-top:36px}
+  .gd-row{flex-direction:column;gap:18px}
+  .gd-aside{flex:none;width:100%}
+  .gd-grid{display:block;max-width:480px}
+  .gd-thumb:nth-child(n){width:92%;margin:0 0 24px}
+  .gd-thumb:nth-child(even){margin-left:8%}
+  .gd-thumb:nth-child(even) .sel-cap{justify-content:flex-start}
+  .gd-layer{max-width:480px}
+  .gd-layer .gd-tall{width:72%;margin:0 auto}
+  .gd-layer .gd-wide{width:100%;margin:-12% 0 0}
+  .gd-layer .gd-wide .sel-cap{padding-left:0}
+  .gd-row-strip img{height:64px}
+}
+
+/* Supporting fix: About ke stickers ghoomte hue screen se bahar ja kar phone par page chaura kar dete the.
+   Sirf sideways clip hota hai, About ka design wahi rehta hai. */
+.about{overflow-x:clip}
+
+/* ===== kitaab mein thumbnails aur branding ===== */
+.sb-word.long{font-size:clamp(3.6rem,12vw,9.6rem)}
+@media(max-width:800px){.sb-word.long{font-size:clamp(3rem,17vw,5.2rem)}}
+
+/* tall packaging: width image ke ratio se, taake page se bahar na jaye */
+.sb-card.tall,.one .sb-card.tall{width:min(100%,calc(var(--ar,.6)*52cqw + 2.2cqw));align-self:center}
+
+/* book ke andar sab text haath se likha hua (matthewyu.dev jaisa) */
+.sb-card figcaption{display:flex;flex-direction:column;align-items:flex-end;gap:.05em;font:400 max(12px,2.7cqw)/1.15 'Nothing You Could Do','Reenie Beanie','Segoe Script',cursive;font-style:normal;color:#1d2230;text-align:right}
+.one .sb-card figcaption{font-size:max(13px,3cqw)}
+.sb-card figcaption .sb-sub{margin:0;font-size:.74em;color:#5d6270}
+
+/* khali page par haath se likha note */
+.sb-body.jot{justify-content:center;align-items:flex-start;gap:2.2cqw;padding:0 3cqw}
+.sel .sb-note{margin:0;max-width:30ch;font:400 max(13px,3cqw)/1.5 'Nothing You Could Do','Reenie Beanie','Segoe Script',cursive;color:#1d2230;transform:rotate(-1.2deg)}
+.sel .sb-note:nth-of-type(2){margin-left:2cqw;transform:rotate(.6deg)}
+.sel .sb-note:nth-of-type(3){margin-left:5cqw;transform:rotate(-.8deg);color:#b4432f}
+.sb-sign{align-self:flex-end;font:400 max(12px,2.6cqw)/1 'Nothing You Could Do','Reenie Beanie','Segoe Script',cursive;color:#5d6270;transform:rotate(-3deg)}
+/* ===== book: ALL text is crayon / chalk handwriting, same as the last page ===== */
+.sb-card figcaption,.sel .sb-note,.sb-sign,.sb-no,.sel .sb-caption{font-family:var(--hand);font-weight:700;font-style:normal;-webkit-mask-image:var(--crayon);mask-image:var(--crayon);-webkit-mask-size:150px;mask-size:150px}
+.sb-card figcaption{font-size:max(15px,3.3cqw);line-height:1.1}
+.one .sb-card figcaption{font-size:max(16px,3.6cqw)}
+.sb-card figcaption .sb-sub{font-size:.78em}
+.sel .sb-note{font-size:max(16px,3.5cqw);line-height:1.35}
+.sb-sign{font-size:max(15px,3.1cqw)}
+.sb-no{font-size:max(13px,2.3cqw);color:#5d6270}
+.sel .sb-caption{text-transform:none;letter-spacing:.02em;font-size:clamp(1.3rem,2vw,1.7rem);color:#1d2230;transform:rotate(-1deg)}
+
+/* book ke bahar koi text nahi: peeche ka bada blur lafz aur neeche ka caption hata diye (caption screen reader ke liye maujood) */
+.sb-word{display:none}
+.sel .sb-caption{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* stamp ab poora naam: do satron mein, chhota */
+.sb-stamp{display:block;width:auto;max-width:12cqw;aspect-ratio:auto;padding:.9cqw 1.2cqw;font-size:1.7cqw;line-height:1.1;text-align:center}
