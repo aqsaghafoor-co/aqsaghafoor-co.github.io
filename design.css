@@ -152,8 +152,7 @@
 .sb-no{font-size:max(13px,2.3cqw);color:#5d6270}
 .sel .sb-caption{text-transform:none;letter-spacing:.02em;font-size:clamp(1.3rem,2vw,1.7rem);color:#1d2230;transform:rotate(-1deg)}
 
-/* book ke bahar koi text nahi: peeche ka bada blur lafz aur neeche ka caption hata diye (caption screen reader ke liye maujood) */
-.sb-word{display:none}
+/* book ke peeche peela blur lafz (Logos / Thumbnails / Packaging / Branding) page palatne par badalta hai; neeche ka caption sirf screen reader ke liye */
 .sel .sb-caption{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* stamp ab poora naam: do satron mein, chhota */

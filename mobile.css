@@ -1,0 +1,58 @@
+/* ===== Phone fixes (<= 800px). Desktop is untouched. Load AFTER style.css and footer.css =====
+   1. navbar: name on the left, three-line menu button on the right
+   2. contact (typewriter): paper gets taller so text and buttons stay on the paper
+   3. services: the black note boxes become small plain text */
+
+.menu-btn{display:none}
+
+@media(max-width:800px){
+  /* 1. navbar */
+  header{flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:0;padding:8px 8px 8px 22px}
+  header>a{font-size:1.05rem}
+  .menu-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.65,0,.35,1),top .35s,background .2s}
+  .menu-btn span{position:relative}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+  .menu-btn span::before{top:-6.5px}.menu-btn span::after{top:6.5px}
+  header.open .menu-btn span{background:transparent}
+  header.open .menu-btn span::before{top:0;transform:rotate(45deg)}
+  header.open .menu-btn span::after{top:0;transform:rotate(-45deg)}
+  .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+  header nav{position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:2px;padding:8px;border-radius:26px;background:rgba(20,16,13,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 40px rgba(0,0,0,.3);opacity:0;visibility:hidden;translate:0 -8px;transition:opacity .25s,translate .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s}
+  header.open nav{opacity:1;visibility:visible;translate:none;transition:opacity .25s,translate .35s cubic-bezier(.16,1,.3,1),visibility 0s}
+  header nav a{padding:14px 18px;border-radius:18px;font-size:1.05rem;color:#fffdf8}
+  header nav a:hover,header nav a:active{background:rgba(255,255,255,.12)}
+
+  /* 2. contact: the paper grows upward (--x extra units), so the typed text fits above the typewriter */
+  .contact .stage{--x:240;margin-top:calc(var(--x) * var(--u))}
+  .contact .stage .paper{top:calc(-1 * var(--x) * var(--u));height:calc((480 + var(--x)) * var(--u));transform:translateY(calc((1 - var(--e)) * (490 + var(--x)) * var(--u))) rotate(calc((1 - var(--e)) * -1.4deg))}
+  .contact h2{font-size:clamp(1.8rem,8vw,2.7rem)}
+  .paper .pmeta{margin-bottom:14px}
+  .paper .ink>p:not(.pmeta){font-size:12.5px;margin-bottom:16px}
+  .paper .acts{gap:8px}
+  .paper .btn{margin:0;font-size:12.5px;padding:.45em .8em}
+
+  /* 3. services: names on ONE line, smaller. The black note shows only on hover / tap and floats, so it takes no space */
+  #help.ly .ly-words{display:flex;flex-wrap:nowrap;font-size:clamp(1.15rem,6.2vw,2rem)}
+  #help.ly .ly-words>span:first-child,#help.ly .ly-words>span:last-child{grid-column:auto;justify-self:auto}
+  #help.ly .ly-layer{margin-bottom:clamp(70px,14vh,110px)}
+  #help.ly .ly-note,#help.ly .ly-layer.on .ly-note{position:absolute;top:calc(100% + 6px);left:0;z-index:3;width:max-content;max-width:min(230px,70vw);margin:0;padding:8px 14px;border-radius:12px;background:#14100d;color:#fffdf8;font-size:.76rem;line-height:1.4;opacity:0;pointer-events:none;transform:translateY(-6px) scale(.6) rotate(0);transform-origin:0 0;transition:transform .5s cubic-bezier(.34,1.7,.64,1),opacity .25s}
+  #help.ly .ly-layer.on:hover .ly-note,#help.ly .ly-layer.on:focus-visible .ly-note,#help.ly .ly-layer.on.show .ly-note{opacity:1;transform:translateY(0) scale(1) rotate(-3deg)}
+  #help.ly .ly-layer:nth-of-type(odd) .ly-note,#help.ly .ly-layer.on:nth-of-type(odd) .ly-note{left:auto;right:0;transform-origin:100% 0}
+
+  /* 4. hero: smaller portrait in the middle, name above it, paragraph below it */
+  .lab .intro h2{top:max(100px,15%);font-size:clamp(1.15rem,5.6vw,1.6rem)}
+  .lab #code{top:76%;bottom:auto;left:6vw;right:6vw;width:auto;font-size:.68rem;line-height:1.6}
+  .lab .hero-vid{inset:auto;left:0;right:0;top:32%;height:42%;object-fit:contain}
+
+  /* hero: portrait / video smaller */
+  .lab .hero-vid{top:38%;height:32%}
+
+  /* Selected work: ek hi line mein */
+  .sel .sel-title{flex-wrap:nowrap;white-space:nowrap;font-size:min(12vw,4.2rem);gap:0 .16em}
+}
+
+/* Selected work underline: hath se khinchi marker line (chalk nahi), sab screens par */
+.sel .si-line{-webkit-mask-image:none;mask-image:none;bottom:.04em;overflow:visible}
+.sel .si-line path{stroke:#f5c530;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.sel .si-line path.two{stroke-width:3.5;stroke:#e8b51c;transition-delay:1.6s}

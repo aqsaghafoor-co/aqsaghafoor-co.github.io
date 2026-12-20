@@ -28,6 +28,7 @@
   if (!REELS.length) return;
   // jitne reels, utne cards; kam hon to itne hi cards ke multiple (12 ke qareeb) taake ek hi reel ring par 180° door dohre, saath saath nazar na aaye
   const SLOTS = Math.min(P.REEL_SLOTS, REELS.length * Math.ceil(12 / REELS.length));
+  const LEAD = 0.22;                                   // shuru ka hissa: "VIDEO EDITING" heading zoom hota hai, phir ring banta hai
   const SPIN = 200;                                   // scroll poora hone tak ring kitne degree ghoome
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -41,6 +42,8 @@
   root.setAttribute("aria-label", "Video reels");
   root.innerHTML = '<div class="rr-stage"><h2 class="rr-title" aria-hidden="true">Videos</h2><div class="rr-u"><div class="rr-ring"></div></div><p class="rr-hint" aria-hidden="true">Scroll</p></div>';
   const stage = root.firstElementChild, u = stage.querySelector(".rr-u"), ring = stage.querySelector(".rr-ring");
+  const title = typeof SEL !== "undefined" ? SEL.title("Video", "Editing") : null;       // baaki teeno jaisa bara Anton heading
+  if (title) stage.append(title);
 
   // 16 DOM cards, bas
   const cards = [];
@@ -100,9 +103,16 @@
     now += (t - now) * 0.1;                           // spring jaisa: kabhi snap nahi
     if (Math.abs(t - now) < 0.0004) now = t;
 
-    const formation = clamp(now / 0.25);
-    const expansion = P.ease(clamp((now - 0.2) / 0.3));
-    const spin = calm ? 0 : clamp((now - 0.45) / 0.55) * SPIN;
+    const base = clamp((now - LEAD) / (1 - LEAD));
+    const formation = clamp(base / 0.25);
+    const expansion = P.ease(clamp((base - 0.2) / 0.3));
+    const spin = calm ? 0 : clamp((base - 0.45) / 0.55) * SPIN;
+    if (title) {
+      const z = clamp(now / (LEAD + 0.12)), k = clamp((z - 0.4) / 0.6);
+      SEL.reveal(title, clamp((innerHeight - root.getBoundingClientRect().top) / innerHeight));
+      SEL.zoom(title, z);
+      setVar(stage, "--k", (k * k * (3 - 2 * k)).toFixed(3));
+    }
     const sc = P.sceneAt(expansion);
 
     setVar(ring, "--persp", sc.perspective.toFixed(1) + "px");

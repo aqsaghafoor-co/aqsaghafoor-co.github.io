@@ -61,11 +61,15 @@
 .ly-layer.on:hover .ly-note{transform:rotate(-2deg) scale(1.05)}
 .ly-layer:focus-visible{outline:3px solid #14100d;outline-offset:10px}
 @media(max-width:800px){
+  #help.ly{padding-top:64px}
   .ly-head{display:block;padding:0 22px}
-  .ly-head p{margin-bottom:18px}
-  .ly-layer{margin-bottom:150px}
+  .ly-head p{margin-bottom:10px;font-size:.8rem}
+  #help.ly h2{font-size:clamp(2.2rem,11vw,3.2rem)}
+  .ly-body{padding:40px 0 60px}
+  .ly-layer{margin-bottom:clamp(64px,13vh,100px)}
   .ly-layer:nth-of-type(odd){margin-right:5%}.ly-layer:nth-of-type(even){margin-left:5%}
-  .ly-words{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;font-size:clamp(2.2rem,11vw,4.4rem)}
+  .ly-words{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;font-size:clamp(1.7rem,8vw,2.7rem)}
+  .ly-note{max-width:min(240px,70vw);margin-top:6px;padding:8px 13px;border-radius:11px;font-size:.76rem;line-height:1.4}
   .ly-words>span:first-child{justify-self:end}
   .ly-words>span:last-child{grid-column:1/-1;justify-self:center}
 }
@@ -104,7 +108,7 @@
     const W = body.clientWidth, H = body.offsetHeight, small = W <= 800;
     if (!W) return;
     lastW = W; lastH = H;
-    const thick = small ? 14 : Math.min(26, W * 0.014);
+    const thick = small ? 9 : Math.min(26, W * 0.014);
     const side = small ? [0.06, 0.94] : [0.09, 0.91];
     const pts = [[W + 40, 10]];
     layers.forEach(function (layer, i) {

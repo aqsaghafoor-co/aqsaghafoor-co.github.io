@@ -3,20 +3,20 @@
 // Jis list mein kuch nahi, woh category (aur uska bullet) website par nazar hi nahi aati.
 // Graphic design ka kaam design.js mein hai. Connecting line selected.js banata hai.
 const WORK = {
-  // live = hosted website ka link, local = aap ke computer wala raasta, caseStudy = link (khali ho to button chhupa rehta hai)
+  // live = Netlify wala link (button hamesha yahi kholta hai), caseStudy = link (khali ho to button chhupa rehta hai)
   web: [
     { name: "Glassy", text: "An eyewear store with style categories, featured products, customer reviews and a newsletter sign-up.",
       tech: "HTML, CSS, JavaScript", video: "work/glassy.mp4", shots: ["work/glassy.jpg"],
-      live: "", local: "../../Documents/glassy/index.html", caseStudy: "" },
+      live: "https://thunderous-pony-28288e.netlify.app/", caseStudy: "" },
     { name: "Qadam", text: "A sneaker store with category filters, product cards, wishlist, cart and a product page with sizes and colours.",
       tech: "HTML, CSS, JavaScript", shots: ["work/qadam-1.jpg", "work/qadam-2.jpg", "work/qadam-3.jpg"],
-      live: "", local: "../../Documents/qadam/qadam-website/index.html", caseStudy: "" },
+      live: "https://agent-6b2680dcf505707905c--dulcet-gumdrop-d6bfad.netlify.app/", caseStudy: "" },
     { name: "Zaiqa House", text: "A restaurant website with a special menu, category filters, table booking, events and gallery.",
       tech: "HTML, CSS, JavaScript", shots: ["work/zaiqa-1.jpg", "work/zaiqa-2.jpg", "work/zaiqa-3.jpg"],
-      live: "", local: "../../Documents/zaiqa-House/index.html", caseStudy: "" },
+      live: "https://6b2685fd560469e1a416cea5--meek-shortbread-740882.netlify.app/", caseStudy: "" },
     { name: "QuickCart Pro", text: "An online shop with featured products, star ratings and a shopping cart.",
       tech: "HTML, CSS, JavaScript", shots: ["work/quickcart-1.jpg", "work/quickcart-2.jpg", "work/quickcart-3.jpg"],
-      live: "", local: "../../Documents/quickcart-pro/index.html", caseStudy: "" }
+      live: "https://6b26866e1891971852dd0804--soft-faun-c86fc1.netlify.app/", caseStudy: "" }
   ],
   // misaal: { name: "Lead reply bot", text: "...", tech: "n8n", steps: ["Form", "AI reply", "Sheet", "Email"], shot: "work/bot.jpg" }
   automation: [],
@@ -87,7 +87,7 @@ const SEL = {
   let pins = [];
 
   function info(p, i, total) {
-    const url = p.live || (location.protocol === "file:" ? p.local : "");
+    const url = p.live || "";
     return el("div", "wk-info",
       '<span class="wk-no">' + (i + 1) + " / " + total + "</span>" +
       '<div><h4 class="wk-name">' + p.name + "</h4><p>" + p.text + "</p><small>" + p.tech + "</small></div>" +
@@ -505,7 +505,7 @@ const SEL = {
     const now = f < 0.5 ? a.page : b.page;
     if (now !== P.now) {
       P.now = now;
-      const p = P.list[now], live = P.bar.querySelector(".pr-live"), url = p.live || (location.protocol === "file:" ? p.local : "");
+      const p = P.list[now], live = P.bar.querySelector(".pr-live"), url = p.live || "";
       P.bar.querySelector(".pr-now span").textContent = p.name;
       P.bar.querySelector(".pr-now i").style.background = INKS[now % INKS.length];
       live.hidden = !url;

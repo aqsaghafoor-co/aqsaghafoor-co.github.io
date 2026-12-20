@@ -131,7 +131,13 @@ const began = performance.now();
 
 // ===== Hero: dots ring se ud kar tasveer banate hain =====
 const lab = document.querySelector(".lab"), face = document.getElementById("face"), ctx = face.getContext("2d");
-const codeText = "const project = {\n  idea: 'yours',\n  status: 'ready to start'\n};\nproject.begin();";
+// hero ki video (images/hero-portrait.mp4): mil jaye to dots wali tasveer ki jagah woh chalti hai, na mile to dots hi rehte hain
+const heroVid = document.getElementById("heroVid");
+if (heroVid) {
+  heroVid.addEventListener("loadeddata", function () { heroVid.classList.add("ok"); heroVid.play().catch(function () {}); });
+  heroVid.addEventListener("error", function () { heroVid.classList.remove("ok"); });
+}
+const codeText = "WEB DEVELOPER AND AI AUTOMATION BUILDER, CREATING FAST WEBSITES, SMART WORKFLOWS, VIDEOS AND VISUALS FOR GROWING BUSINESSES AND BRANDS.";
 const dots = [];
 PORTRAIT.forEach(function (row, y) {
   for (let x = 0; x < row.length; x++) {
@@ -164,10 +170,12 @@ let labNow = 0;
   for (let x = 0; x <= w; x += 46) { ctx.moveTo(x, 0); ctx.quadraticCurveTo(x + (x - w / 2) * 0.12, h / 2, x, h); }
   for (let y = (labNow * 600) % 46; y <= h; y += 46) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
   ctx.stroke();
-  const size = Math.min(h * 0.82 / PORTRAIT.length, w * 0.85 / PORTRAIT[0].length);
-  const left = (w - PORTRAIT[0].length * size) / 2, top = h - PORTRAIT.length * size;
+  const small = innerWidth <= 800;       // phone: portrait chhoti aur beech mein, neeche paragraph
+  const size = Math.min(h * (small ? 0.32 : 0.82) / PORTRAIT.length, w * (small ? 0.56 : 0.85) / PORTRAIT[0].length);
+  const left = (w - PORTRAIT[0].length * size) / 2, top = small ? h * 0.33 + (h * 0.42 - PORTRAIT.length * size) / 2 : h - PORTRAIT.length * size;
   const band = 1.6 - limit((t - 2.3) / 2.2) * 2.4;          // roshni ki ek lehar
-  dots.forEach(function (dot) {
+  const useVid = !!heroVid && heroVid.classList.contains("ok");
+  (useVid ? [] : dots).forEach(function (dot) {
     const p = limit((assemble - dot.a * 0.45) / 0.55);
     const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
     const hx = left + dot.x * size, hy = top + dot.y * size;
@@ -188,6 +196,11 @@ let labNow = 0;
     ctx.fillRect(x, y, size * 0.75, size * 0.75);
   });
   ctx.globalAlpha = 1;
+  if (useVid) {
+    heroVid.style.opacity = startTime ? (limit(assemble * 1.6) * (1 - leave)).toFixed(3) : 0;
+    heroVid.style.transform = "scale(" + (1 + leave * 0.12).toFixed(3) + ")";
+    if (leave > 0.97) { if (!heroVid.paused) heroVid.pause(); } else if (heroVid.paused && startTime) heroVid.play().catch(function () {});
+  }
   const intro = document.querySelector(".lab .intro");
   intro.style.opacity = assemble > 0.55 ? 1 - leave : 0;
   document.getElementById("code").textContent = codeText.slice(0, Math.floor(limit((t - 1.5) / 2.5) * codeText.length)) + "_";

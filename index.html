@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="motion-fix.js"></script>
 <script>try{if(sessionStorage.getItem("wwLoaded")==="1")document.documentElement.className+=" seen"}catch(e){}</script><style>.seen #loader{display:none!important}</style>
 <title>Aqsa Ghafoor | Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;500;700;800&family=Marcellus&family=Doto:wght@600;800&family=Inter+Tight:wght@500&family=Instrument+Serif:ital@1&family=DM+Mono&display=swap" rel="stylesheet">
@@ -13,10 +14,11 @@
 <link rel="stylesheet" href="flow.css">
 <link rel="stylesheet" href="reels.css">
 <link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fuzz" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<header><a href="#home"><b>Aqsa Ghafoor</b></a><nav><a href="#help">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<header><a href="#home"><b>Aqsa Ghafoor</b></a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button><nav id="site-nav"><a href="#help">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 
 <div id="loader" role="progressbar" aria-label="Loading">
   <svg viewBox="-110 -110 220 220" id="ring"></svg><b id="num">000</b><span>loading Aqsa Ghafoor</span>
@@ -25,7 +27,9 @@
 <section id="home" class="lab">
   <div class="sticky">
     <canvas id="face" aria-label="Pixel portrait"></canvas>
-    <div class="intro"><h2>Aqsa Ghafoor<small>// web developer</small></h2><pre id="code"></pre></div>
+    <!-- hero ki video: images/hero-portrait.mp4 rakhte hi dots wali tasveer ki jagah yeh chalti hai -->
+    <video id="heroVid" class="hero-vid" src="images/hero-portrait.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <div class="intro"><h2>Aqsa Ghafoor<small>// portfolio</small><small>©2026</small></h2><pre id="code"></pre></div>
     <i class="scan"></i>
   </div>
 </section>
@@ -93,7 +97,7 @@
   <svg class="sel-line" id="sel-line" aria-hidden="true"></svg>
   <div class="sel-intro">
     <div class="sel-in">
-      <h2 class="sel-title" id="sel-title" aria-label="Selected work"><span class="si-w" aria-hidden="true">Selected</span> <span class="si-u" aria-hidden="true"><em>work</em><svg class="si-line" viewBox="0 0 200 22"><path pathLength="1" d="M4 14C38 5 72 19 108 10S170 6 196 12"/></svg><b class="si-n">4</b></span></h2>
+      <h2 class="sel-title" id="sel-title" aria-label="Selected work"><span class="si-w" aria-hidden="true">Selected</span> <span class="si-u" aria-hidden="true"><em>work</em><svg class="si-line" viewBox="0 0 200 22"><path pathLength="1" d="M4 13C30 7 58 16 92 10S158 8 196 11"/><path class="two" pathLength="1" d="M10 17C46 11 84 19 122 14S176 12 192 15"/></svg><b class="si-n">4</b></span></h2>
       <div class="si-hint" aria-hidden="true">
         <p class="si-note">four kinds of work, keep scrolling</p>
         <svg class="si-arrow" viewBox="0 0 60 90"><path pathLength="1" d="M30 4C14 26 46 42 30 66M30 66L15 48M30 66L46 50"/></svg>
@@ -185,5 +189,6 @@
 <script src="automation-data.js"></script>
 <script src="automation.js"></script>
 <script src="footer.js"></script>
+<script src="nav.js"></script>
 </body>
 </html>

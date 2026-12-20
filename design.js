@@ -107,7 +107,7 @@ const DESIGN = {
       const per = s.per || 3;
       for (let i = 0; i < s.items.length; i += per) {
         const g = s.items.slice(i, i + per);
-        spreads.push({ word: s.word, note: s.note, sign: s.sign, sub: !!s.sub, sides: g.length === 3 ? [g.slice(0, 2), g.slice(2)] : [g.slice(0, 1), g.slice(1)] });
+        spreads.push({ word: (s.words && s.words[i / per]) || s.word, note: s.note, sign: s.sign, sub: !!s.sub, sides: g.length === 3 ? [g.slice(0, 2), g.slice(2)] : [g.slice(0, 1), g.slice(1)] });
       }
     });
 
@@ -299,7 +299,7 @@ const DESIGN = {
     logos([
       { word: "Logos", items: DESIGN.logos },
       { word: "Thumbnails", items: DESIGN.thumbnails, sub: true },
-      { word: "Branding", items: DESIGN.other, sub: true, per: 2,
+      { word: "Branding", words: ["Packaging", "Packaging", "Branding"], items: DESIGN.other, sub: true, per: 2,
         note: ["Every brand here started as a small idea.", "I drew the logo, picked the colours and made the packaging so it all feels like one brand.", "Yours could be next."], sign: "Aqsa Ghafoor" }
     ].filter(function (s) { return s.items.length; }));
     SEL.bullet("design", all.length > 0);
